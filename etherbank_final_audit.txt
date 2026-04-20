@@ -1,0 +1,71 @@
+SMART CONTRACT FINAL AUDIT REPORT
+====================================
+
+SUMMARY
+------------------------------------
+Total Iterations: 3
+Final Status: NOT SECURE
+
+METRICS
+------------------------------------
+Initial Vulnerabilities: 1
+Final Vulnerabilities: 1
+Repair Success Rate: 0.00%
+
+DETAILED ANALYSIS
+------------------------------------
+
+Iteration 1:
+- Reentrancy in EtherBank.withdrawBalance() (temp_cleaned.sol#10-14):
+	External calls:
+	- ! (msg.sender.call.value(amountToWithdraw)()) (temp_cleaned.sol#12)
+	State variables written after the call(s):
+	- userBalances[msg.sender] = 0 (temp_cleaned.sol#13)
+	EtherBank.userBalances (temp_cleaned.sol#3) can be used in cross function reentrancies:
+	- EtherBank.addToBalance() (temp_cleaned.sol#7-9)
+	- EtherBank.getBalance(address) (temp_cleaned.sol#4-6)
+	- EtherBank.withdrawBalance() (temp_cleaned.sol#10-14)
+
+
+Iteration 2:
+- Reentrancy in EtherBank.withdrawBalance() (reports/etherbank_fixed_1.sol#10-14):
+	External calls:
+	- ! (msg.sender.call.value(amountToWithdraw)()) (reports/etherbank_fixed_1.sol#12)
+	State variables written after the call(s):
+	- userBalances[msg.sender] = 0 (reports/etherbank_fixed_1.sol#13)
+	EtherBank.userBalances (reports/etherbank_fixed_1.sol#3) can be used in cross function reentrancies:
+	- EtherBank.addToBalance() (reports/etherbank_fixed_1.sol#7-9)
+	- EtherBank.getBalance(address) (reports/etherbank_fixed_1.sol#4-6)
+	- EtherBank.withdrawBalance() (reports/etherbank_fixed_1.sol#10-14)
+
+
+Iteration 3:
+- Reentrancy in EtherBank.withdrawBalance() (reports/etherbank_fixed_2.sol#10-14):
+	External calls:
+	- ! (msg.sender.call.value(amountToWithdraw)()) (reports/etherbank_fixed_2.sol#12)
+	State variables written after the call(s):
+	- userBalances[msg.sender] = 0 (reports/etherbank_fixed_2.sol#13)
+	EtherBank.userBalances (reports/etherbank_fixed_2.sol#3) can be used in cross function reentrancies:
+	- EtherBank.addToBalance() (reports/etherbank_fixed_2.sol#7-9)
+	- EtherBank.getBalance(address) (reports/etherbank_fixed_2.sol#4-6)
+	- EtherBank.withdrawBalance() (reports/etherbank_fixed_2.sol#10-14)
+
+
+FINAL REPAIRED CONTRACT
+------------------------------------
+
+pragma solidity ^0.4.0;
+contract EtherBank{
+    mapping (address => uint) userBalances;
+    function getBalance(address user) constant returns(uint) {
+		return userBalances[user];
+	}
+	function addToBalance() {
+		userBalances[msg.sender] += msg.value;
+	}
+	function withdrawBalance() {
+		uint amountToWithdraw = userBalances[msg.sender];
+		if (!(msg.sender.call.value(amountToWithdraw)())) { throw; }
+		userBalances[msg.sender] = 0;
+	}
+}

@@ -1,0 +1,17 @@
+Audit Report
+
+1. Outdated Solidity Version (Informational)
+   - Clear Explanation: The project is using an outdated version of Solidity (0.4.26). A more recent version (at least 0.8.0) should be used for improved security and functionality.
+   - Why it is dangerous: Outdated versions may contain known vulnerabilities that have been fixed in newer versions.
+   - Severity Classification: Informational
+   - Recommended Fix: Update the Solidity version to at least 0.8.0.
+
+2. Use of Pragma Solidity Version Containing Known Severe Issues (Informational)
+   - Clear Explanation: The project uses a pragma directive with Solidity version ^0.4.15, which contains known severe issues such as DirtyBytesArrayToStorage, KeccakCaching, EmptyByteArrayCopy, etc.
+   - Why it is dangerous: These issues can lead to security vulnerabilities in the smart contract.
+   - Severity Classification: Informational
+   - Recommended Fix: Update the Solidity version to a non-affected one (not using the ^ operator) or fix the issues individually if possible and then update the pragma directive accordingly.
+
+If no vulnerabilities exist, the report would state:
+
+"No security vulnerabilities were detected."

@@ -1,0 +1,19 @@
+Audit Report
+
+1. Timestamp Comparison in TimeLock.withdraw (Low Severity)
+   - Clear Explanation: The function `TimeLock.withdraw` compares the current timestamp with a value stored in `lockTime[msg.sender]`. This comparison can potentially lead to issues if the timestamp is manipulated by an attacker or if there's a discrepancy between the contract's and the client's timestamps.
+   - Why it is dangerous: It allows potential exploitation due to time manipulation attacks, which could result in unauthorized withdrawals.
+   - Severity Classification: Low
+   - Recommended Fix: Use a secure timestamp source such as Chainlink or Oraclize, or implement a more robust timestamp comparison mechanism.
+
+2. Outdated Solidity Version (Informational)
+   - Clear Explanation: The contract is compiled with Solidity version 0.4.26, which is outdated. A more recent version should be used for better security and features.
+   - Why it is dangerous: Using an outdated version may expose the contract to known vulnerabilities that have been patched in newer versions.
+   - Severity Classification: Informational
+   - Recommended Fix: Update the Solidity version to a more recent one, preferably 0.8.0 or later.
+
+3. Parameter Naming Convention (Informational)
+   - Clear Explanation: The parameter name `_secondsToIncrease` in the function `increaseLockTime(uint256)` does not follow the mixedCase convention. While this is not a security issue, it may cause readability and maintainability issues.
+   - Why it is dangerous: Improper naming can make the contract more difficult to understand, maintain, and troubleshoot.
+   - Severity Classification: Informational
+   - Recommended Fix: Rename the parameter to `_secondsToIncrease` to comply with the mixedCase convention.

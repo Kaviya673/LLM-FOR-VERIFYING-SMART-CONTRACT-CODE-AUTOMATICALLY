@@ -1,0 +1,194 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "pragma",
+            "name": "^0.8.0",
+            "source_mapping": {
+              "start": 0,
+              "length": 23,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                1
+              ],
+              "starting_column": 1,
+              "ending_column": 24
+            },
+            "type_specific_fields": {
+              "directive": [
+                "solidity",
+                "^",
+                "0.8",
+                ".0"
+              ]
+            }
+          }
+        ],
+        "description": "Version constraint ^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- DataLocationChangeInInternalOverride\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- SignedImmutables\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching.\nIt is used by:\n\t- ^0.8.0 (temp_cleaned.sol#1)\n",
+        "markdown": "Version constraint ^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- DataLocationChangeInInternalOverride\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- SignedImmutables\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching.\nIt is used by:\n\t- [^0.8.0](temp_cleaned.sol#L1)\n",
+        "first_markdown_element": "temp_cleaned.sol#L1",
+        "id": "c9e94cd1788a50781cf255069cb2357f43e672fdee3e5044fe95ad6215808df1",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "withdraw",
+            "source_mapping": {
+              "start": 257,
+              "length": 342,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "SecureBank",
+                "source_mapping": {
+                  "start": 24,
+                  "length": 686,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 0
+                }
+              },
+              "signature": "withdraw(uint256)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(success,None) = address(msg.sender).call{value: amount}()",
+            "source_mapping": {
+              "start": 485,
+              "length": 62,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                12
+              ],
+              "starting_column": 9,
+              "ending_column": 71
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "withdraw",
+                "source_mapping": {
+                  "start": 257,
+                  "length": 342,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "SecureBank",
+                    "source_mapping": {
+                      "start": 24,
+                      "length": 686,
+                      "filename_relative": "temp_cleaned.sol",
+                      "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                      "filename_short": "temp_cleaned.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 0
+                    }
+                  },
+                  "signature": "withdraw(uint256)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Low level call in SecureBank.withdraw(uint256) (temp_cleaned.sol#8-14):\n\t- (success,None) = address(msg.sender).call{value: amount}() (temp_cleaned.sol#12)\n",
+        "markdown": "Low level call in [SecureBank.withdraw(uint256)](temp_cleaned.sol#L8-L14):\n\t- [(success,None) = address(msg.sender).call{value: amount}()](temp_cleaned.sol#L12)\n",
+        "first_markdown_element": "temp_cleaned.sol#L8-L14",
+        "id": "7411b1dfb7c41c40f9e7e542f015fb9368d11d9f4ee4af2a1a1c93483dfe0051",
+        "check": "low-level-calls",
+        "impact": "Informational",
+        "confidence": "High"
+      }
+    ]
+  }
+}

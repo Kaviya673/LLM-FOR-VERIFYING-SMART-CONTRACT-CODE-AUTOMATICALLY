@@ -1,0 +1,34 @@
+SMART CONTRACT FINAL AUDIT REPORT
+====================================
+
+SUMMARY
+------------------------------------
+Total Iterations: 3
+Final Status: SECURE
+
+METRICS
+------------------------------------
+Initial Vulnerabilities: 1
+Final Vulnerabilities: 0
+Repair Success Rate: 100.00%
+
+DETAILED ANALYSIS
+------------------------------------
+
+Iteration 1:
+- DosGas (temp_cleaned.sol#2-24) contract sets array length with a user-controlled value:
+	- creditorAddresses.push(msg.sender) (temp_cleaned.sol#13)
+
+
+Iteration 2:
+- DosGas (reports/dos_address_fixed_1.sol#1-2) contract sets array length with a user-controlled value:
+	- creditorAddresses.push(msg.sender) (reports/dos_address_fixed_1.sol#1)
+
+
+Iteration 3:
+No vulnerabilities
+
+FINAL REPAIRED CONTRACT
+------------------------------------
+
+pragma solidity ^0.4.25;contract DosGas {    address[] creditorAddresses;    bool win = false;    function addCreditors() public returns (bool) {        for(uint i=0;i<350;i++) {            creditorAddresses.push(msg.sender);        }        return true;    }    function emptyCreditors() public {        if(creditorAddresses.length > 1500) {            creditorAddresses = new address[](0);            win = true;        }    }    function iWin() public view returns (bool) {        return win;    }    function numberCreditors() public view returns (uint) {        return creditorAddresses.length;    }}

@@ -1,0 +1,30 @@
+SMART CONTRACT FINAL AUDIT REPORT
+====================================
+
+SUMMARY
+------------------------------------
+Total Iterations: 1
+Final Status: SECURE
+
+METRICS
+------------------------------------
+Initial Vulnerabilities: 0
+Final Vulnerabilities: 0
+Repair Success Rate: 100.00%
+
+DETAILED ANALYSIS
+------------------------------------
+
+Iteration 1:
+No vulnerabilities
+
+FINAL REPAIRED CONTRACT
+------------------------------------
+
+pragma solidity ^0.4.11;
+contract IntegerOverflowMappingSym1 {
+    mapping(uint256 => uint256) map;
+    function init(uint256 k, uint256 v) public {
+        map[k] -= v;
+    }
+}

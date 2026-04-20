@@ -1,0 +1,19 @@
+This is an analysis report for a smart contract named Government. The report highlights two issues and one optimization:
+
+1. Reentrancy in the function `lendGovernmentMoney(address)` (temp_cleaned.sol#L17-L56):
+   - External calls:
+     - msg.sender.send(amount) (temp_cleaned.sol#L20)
+     - creditorAddresses[creditorAddresses.length - 1].send(profitFromCrash) (temp_cleaned.sol#L21)
+     - corruptElite.send(this.balance) (temp_cleaned.sol#L22)
+   - State variables written after the call(s):
+     - creditorAddresses = new address[](0) (temp_cleaned.sol#L26)
+     - creditorAmounts = new uint256[](0) (temp_cleaned.sol#L27)
+     - lastCreditorPayedOut = 0 (temp_cleaned.sol#L23)
+     - lastTimeOfNewCredit = block.timestamp (temp_cleaned.sol#L24)
+     - profitFromCrash = 0 (temp_cleaned.sol#L25)
+     - round += 1 (temp_cleaned.sol#L28)
+
+   The function `lendGovernmentMoney(address)` is vulnerable to reentrancy attacks due to external calls and state variable updates after the call. This could lead to potential manipulation of contract state or funds.
+
+2. Loop condition i < creditorAmounts.length (temp_cleaned.sol#61) should use cached array length instead of referencing `length` member of the storage array:
+   This issue suggests that using a cached variable for the array length could help optimize the contract's performance by reducing gas costs associated with accessing the array's length multiple times during execution.

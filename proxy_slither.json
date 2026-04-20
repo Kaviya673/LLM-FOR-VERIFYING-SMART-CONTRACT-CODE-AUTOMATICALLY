@@ -1,0 +1,447 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "forward",
+            "source_mapping": {
+              "start": 114,
+              "length": 99,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                7,
+                8,
+                9
+              ],
+              "starting_column": 3,
+              "ending_column": 4
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "Proxy",
+                "source_mapping": {
+                  "start": 25,
+                  "length": 190,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 0
+                }
+              },
+              "signature": "forward(address,bytes)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "require(bool)(callee.delegatecall(_data))",
+            "source_mapping": {
+              "start": 173,
+              "length": 35,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                8
+              ],
+              "starting_column": 5,
+              "ending_column": 40
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "forward",
+                "source_mapping": {
+                  "start": 114,
+                  "length": 99,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    7,
+                    8,
+                    9
+                  ],
+                  "starting_column": 3,
+                  "ending_column": 4
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "Proxy",
+                    "source_mapping": {
+                      "start": 25,
+                      "length": 190,
+                      "filename_relative": "temp_cleaned.sol",
+                      "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                      "filename_short": "temp_cleaned.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 0
+                    }
+                  },
+                  "signature": "forward(address,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Proxy.forward(address,bytes) (temp_cleaned.sol#7-9) uses delegatecall to a input-controlled function id\n\t- require(bool)(callee.delegatecall(_data)) (temp_cleaned.sol#8)\n",
+        "markdown": "[Proxy.forward(address,bytes)](temp_cleaned.sol#L7-L9) uses delegatecall to a input-controlled function id\n\t- [require(bool)(callee.delegatecall(_data))](temp_cleaned.sol#L8)\n",
+        "first_markdown_element": "temp_cleaned.sol#L7-L9",
+        "id": "6b024af6cf81adfe86393b3403397e5b9f0a6a6d99a8ca94486e53ab9b01c968",
+        "check": "controlled-delegatecall",
+        "impact": "High",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "pragma",
+            "name": "^0.4.24",
+            "source_mapping": {
+              "start": 0,
+              "length": 24,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                1
+              ],
+              "starting_column": 1,
+              "ending_column": 25
+            },
+            "type_specific_fields": {
+              "directive": [
+                "solidity",
+                "^",
+                "0.4",
+                ".24"
+              ]
+            }
+          }
+        ],
+        "description": "Version constraint ^0.4.24 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor_0.4.x\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ABIEncoderV2PackedStorage_0.4.x\n\t- ExpExponentCleanup\n\t- EventStructWrongData.\nIt is used by:\n\t- ^0.4.24 (temp_cleaned.sol#1)\n",
+        "markdown": "Version constraint ^0.4.24 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor_0.4.x\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ABIEncoderV2PackedStorage_0.4.x\n\t- ExpExponentCleanup\n\t- EventStructWrongData.\nIt is used by:\n\t- [^0.4.24](temp_cleaned.sol#L1)\n",
+        "first_markdown_element": "temp_cleaned.sol#L1",
+        "id": "4613ec7d89eae57bb4fd0ef9415cbd676835d610db834a7d6f11eadb61eb9d78",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [],
+        "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n",
+        "markdown": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n",
+        "first_markdown_element": "",
+        "id": "c7d638b1e771d6abd47c965e1dc1d602dca6481f45f5718f0f579b9cf306ec28",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "forward",
+            "source_mapping": {
+              "start": 114,
+              "length": 99,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                7,
+                8,
+                9
+              ],
+              "starting_column": 3,
+              "ending_column": 4
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "Proxy",
+                "source_mapping": {
+                  "start": 25,
+                  "length": 190,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 0
+                }
+              },
+              "signature": "forward(address,bytes)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "require(bool)(callee.delegatecall(_data))",
+            "source_mapping": {
+              "start": 173,
+              "length": 35,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                8
+              ],
+              "starting_column": 5,
+              "ending_column": 40
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "forward",
+                "source_mapping": {
+                  "start": 114,
+                  "length": 99,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    7,
+                    8,
+                    9
+                  ],
+                  "starting_column": 3,
+                  "ending_column": 4
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "Proxy",
+                    "source_mapping": {
+                      "start": 25,
+                      "length": 190,
+                      "filename_relative": "temp_cleaned.sol",
+                      "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                      "filename_short": "temp_cleaned.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 0
+                    }
+                  },
+                  "signature": "forward(address,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Low level call in Proxy.forward(address,bytes) (temp_cleaned.sol#7-9):\n\t- require(bool)(callee.delegatecall(_data)) (temp_cleaned.sol#8)\n",
+        "markdown": "Low level call in [Proxy.forward(address,bytes)](temp_cleaned.sol#L7-L9):\n\t- [require(bool)(callee.delegatecall(_data))](temp_cleaned.sol#L8)\n",
+        "first_markdown_element": "temp_cleaned.sol#L7-L9",
+        "id": "cf335ad305488d4b25473240ef045bc669305ed162a1ad8ed0bc017b7b035c82",
+        "check": "low-level-calls",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "_data",
+            "source_mapping": {
+              "start": 147,
+              "length": 11,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                7
+              ],
+              "starting_column": 36,
+              "ending_column": 47
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "forward",
+                "source_mapping": {
+                  "start": 114,
+                  "length": 99,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    7,
+                    8,
+                    9
+                  ],
+                  "starting_column": 3,
+                  "ending_column": 4
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "Proxy",
+                    "source_mapping": {
+                      "start": 25,
+                      "length": 190,
+                      "filename_relative": "temp_cleaned.sol",
+                      "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                      "filename_short": "temp_cleaned.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 0
+                    }
+                  },
+                  "signature": "forward(address,bytes)"
+                }
+              }
+            },
+            "additional_fields": {
+              "target": "parameter",
+              "convention": "mixedCase"
+            }
+          }
+        ],
+        "description": "Parameter Proxy.forward(address,bytes)._data (temp_cleaned.sol#7) is not in mixedCase\n",
+        "markdown": "Parameter [Proxy.forward(address,bytes)._data](temp_cleaned.sol#L7) is not in mixedCase\n",
+        "first_markdown_element": "temp_cleaned.sol#L7",
+        "id": "9e5e3c15eb9e034d2baf5c11667ab927ba968ab8ce4a5bc71fe903f176c50566",
+        "check": "naming-convention",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "forward",
+            "source_mapping": {
+              "start": 114,
+              "length": 99,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                7,
+                8,
+                9
+              ],
+              "starting_column": 3,
+              "ending_column": 4
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "Proxy",
+                "source_mapping": {
+                  "start": 25,
+                  "length": 190,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 0
+                }
+              },
+              "signature": "forward(address,bytes)"
+            }
+          }
+        ],
+        "description": "forward(address,bytes) should be declared external:\n\t- Proxy.forward(address,bytes) (temp_cleaned.sol#7-9)\n",
+        "markdown": "forward(address,bytes) should be declared external:\n\t- [Proxy.forward(address,bytes)](temp_cleaned.sol#L7-L9)\n",
+        "first_markdown_element": "temp_cleaned.sol#L7-L9",
+        "id": "a5cfa3b5d5865b797f337da708caf5999103293d6a967c9eb845e36d5494c997",
+        "check": "external-function",
+        "impact": "Optimization",
+        "confidence": "High"
+      }
+    ]
+  }
+}

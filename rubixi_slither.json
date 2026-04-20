@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "reason": "Slither execution failed",
+  "details": "Command '['slither', 'temp_cleaned.sol', '--json', 'reports/rubixi_slither.json']' returned non-zero exit status 255."
+}

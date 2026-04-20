@@ -1,0 +1,500 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "withdrawBalance",
+            "source_mapping": {
+              "start": 255,
+              "length": 178,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              "starting_column": 2,
+              "ending_column": 3
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "EtherBank",
+                "source_mapping": {
+                  "start": 24,
+                  "length": 411,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 0
+                }
+              },
+              "signature": "withdrawBalance()"
+            }
+          },
+          {
+            "type": "node",
+            "name": "! (msg.sender.call.value(amountToWithdraw)())",
+            "source_mapping": {
+              "start": 342,
+              "length": 44,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                12
+              ],
+              "starting_column": 7,
+              "ending_column": 51
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "withdrawBalance",
+                "source_mapping": {
+                  "start": 255,
+                  "length": 178,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ],
+                  "starting_column": 2,
+                  "ending_column": 3
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "EtherBank",
+                    "source_mapping": {
+                      "start": 24,
+                      "length": 411,
+                      "filename_relative": "temp_cleaned.sol",
+                      "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                      "filename_short": "temp_cleaned.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 0
+                    }
+                  },
+                  "signature": "withdrawBalance()"
+                }
+              }
+            },
+            "additional_fields": {
+              "underlying_type": "external_calls"
+            }
+          },
+          {
+            "type": "node",
+            "name": "userBalances[msg.sender] = 0",
+            "source_mapping": {
+              "start": 401,
+              "length": 28,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                13
+              ],
+              "starting_column": 3,
+              "ending_column": 31
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "withdrawBalance",
+                "source_mapping": {
+                  "start": 255,
+                  "length": 178,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ],
+                  "starting_column": 2,
+                  "ending_column": 3
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "EtherBank",
+                    "source_mapping": {
+                      "start": 24,
+                      "length": 411,
+                      "filename_relative": "temp_cleaned.sol",
+                      "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                      "filename_short": "temp_cleaned.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 0
+                    }
+                  },
+                  "signature": "withdrawBalance()"
+                }
+              }
+            },
+            "additional_fields": {
+              "underlying_type": "variables_written",
+              "variable_name": "userBalances"
+            }
+          }
+        ],
+        "description": "Reentrancy in EtherBank.withdrawBalance() (temp_cleaned.sol#10-14):\n\tExternal calls:\n\t- ! (msg.sender.call.value(amountToWithdraw)()) (temp_cleaned.sol#12)\n\tState variables written after the call(s):\n\t- userBalances[msg.sender] = 0 (temp_cleaned.sol#13)\n\tEtherBank.userBalances (temp_cleaned.sol#3) can be used in cross function reentrancies:\n\t- EtherBank.addToBalance() (temp_cleaned.sol#7-9)\n\t- EtherBank.getBalance(address) (temp_cleaned.sol#4-6)\n\t- EtherBank.withdrawBalance() (temp_cleaned.sol#10-14)\n",
+        "markdown": "Reentrancy in [EtherBank.withdrawBalance()](temp_cleaned.sol#L10-L14):\n\tExternal calls:\n\t- [! (msg.sender.call.value(amountToWithdraw)())](temp_cleaned.sol#L12)\n\tState variables written after the call(s):\n\t- [userBalances[msg.sender] = 0](temp_cleaned.sol#L13)\n\t[EtherBank.userBalances](temp_cleaned.sol#L3) can be used in cross function reentrancies:\n\t- [EtherBank.addToBalance()](temp_cleaned.sol#L7-L9)\n\t- [EtherBank.getBalance(address)](temp_cleaned.sol#L4-L6)\n\t- [EtherBank.withdrawBalance()](temp_cleaned.sol#L10-L14)\n",
+        "first_markdown_element": "temp_cleaned.sol#L10-L14",
+        "id": "6eae004ea85fc5f5f08de9ec7cacdf01790e18e7fb0b5092b3aa8ee6f9c331ce",
+        "check": "reentrancy-eth",
+        "impact": "High",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "node",
+            "name": "",
+            "source_mapping": {
+              "start": 390,
+              "length": 5,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                12
+              ],
+              "starting_column": 55,
+              "ending_column": 60
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "withdrawBalance",
+                "source_mapping": {
+                  "start": 255,
+                  "length": 178,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ],
+                  "starting_column": 2,
+                  "ending_column": 3
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "EtherBank",
+                    "source_mapping": {
+                      "start": 24,
+                      "length": 411,
+                      "filename_relative": "temp_cleaned.sol",
+                      "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                      "filename_short": "temp_cleaned.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 0
+                    }
+                  },
+                  "signature": "withdrawBalance()"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Deprecated standard detected THROW (temp_cleaned.sol#12):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n",
+        "markdown": "Deprecated standard detected [THROW](temp_cleaned.sol#L12):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n",
+        "first_markdown_element": "temp_cleaned.sol#L12",
+        "id": "d1c26aa6342aae864df9d93c1511530cd21c4f70e3b48e68b6c8332ca38ac6cc",
+        "check": "deprecated-standards",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "pragma",
+            "name": "^0.4.0",
+            "source_mapping": {
+              "start": 0,
+              "length": 23,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                1
+              ],
+              "starting_column": 1,
+              "ending_column": 24
+            },
+            "type_specific_fields": {
+              "directive": [
+                "solidity",
+                "^",
+                "0.4",
+                ".0"
+              ]
+            }
+          }
+        ],
+        "description": "Version constraint ^0.4.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ExpExponentCleanup\n\t- NestedArrayFunctionCallDecoder\n\t- ZeroFunctionSelector\n\t- DelegateCallReturnValue\n\t- ECRecoverMalformedInput\n\t- SkipEmptyStringLiteral\n\t- ConstantOptimizerSubtraction\n\t- IdentityPrecompileReturnIgnored\n\t- HighOrderByteCleanStorage\n\t- OptimizerStaleKnowledgeAboutSHA3\n\t- LibrariesNotCallableFromPayableFunctions.\nIt is used by:\n\t- ^0.4.0 (temp_cleaned.sol#1)\n",
+        "markdown": "Version constraint ^0.4.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ExpExponentCleanup\n\t- NestedArrayFunctionCallDecoder\n\t- ZeroFunctionSelector\n\t- DelegateCallReturnValue\n\t- ECRecoverMalformedInput\n\t- SkipEmptyStringLiteral\n\t- ConstantOptimizerSubtraction\n\t- IdentityPrecompileReturnIgnored\n\t- HighOrderByteCleanStorage\n\t- OptimizerStaleKnowledgeAboutSHA3\n\t- LibrariesNotCallableFromPayableFunctions.\nIt is used by:\n\t- [^0.4.0](temp_cleaned.sol#L1)\n",
+        "first_markdown_element": "temp_cleaned.sol#L1",
+        "id": "626c49842636131b9fda28007ed44d586672d5b745cd83af759013a691530ac9",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [],
+        "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n",
+        "markdown": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n",
+        "first_markdown_element": "",
+        "id": "c7d638b1e771d6abd47c965e1dc1d602dca6481f45f5718f0f579b9cf306ec28",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "withdrawBalance",
+            "source_mapping": {
+              "start": 255,
+              "length": 178,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              "starting_column": 2,
+              "ending_column": 3
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "EtherBank",
+                "source_mapping": {
+                  "start": 24,
+                  "length": 411,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 0
+                }
+              },
+              "signature": "withdrawBalance()"
+            }
+          },
+          {
+            "type": "node",
+            "name": "! (msg.sender.call.value(amountToWithdraw)())",
+            "source_mapping": {
+              "start": 342,
+              "length": 44,
+              "filename_relative": "temp_cleaned.sol",
+              "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+              "filename_short": "temp_cleaned.sol",
+              "is_dependency": false,
+              "lines": [
+                12
+              ],
+              "starting_column": 7,
+              "ending_column": 51
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "withdrawBalance",
+                "source_mapping": {
+                  "start": 255,
+                  "length": 178,
+                  "filename_relative": "temp_cleaned.sol",
+                  "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                  "filename_short": "temp_cleaned.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ],
+                  "starting_column": 2,
+                  "ending_column": 3
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "EtherBank",
+                    "source_mapping": {
+                      "start": 24,
+                      "length": 411,
+                      "filename_relative": "temp_cleaned.sol",
+                      "filename_absolute": "/mnt/c/KAVIYA/minor project/SmartContractAuditor/temp_cleaned.sol",
+                      "filename_short": "temp_cleaned.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 0
+                    }
+                  },
+                  "signature": "withdrawBalance()"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Low level call in EtherBank.withdrawBalance() (temp_cleaned.sol#10-14):\n\t- ! (msg.sender.call.value(amountToWithdraw)()) (temp_cleaned.sol#12)\n",
+        "markdown": "Low level call in [EtherBank.withdrawBalance()](temp_cleaned.sol#L10-L14):\n\t- [! (msg.sender.call.value(amountToWithdraw)())](temp_cleaned.sol#L12)\n",
+        "first_markdown_element": "temp_cleaned.sol#L10-L14",
+        "id": "862d7c0c3c54e69c45b926613f14d628a337da9a2369df6964289fe13a7d5f12",
+        "check": "low-level-calls",
+        "impact": "Informational",
+        "confidence": "High"
+      }
+    ]
+  }
+}
